@@ -83,7 +83,7 @@ export default function EventsSection() {
   return (
     <section className="mt-16 border-t border-neutral-200 pt-12">
       <h2 className="mb-6 text-xs uppercase tracking-widest text-neutral-400">
-        Événements
+        Albums
       </h2>
       <div className="grid grid-cols-1 gap-20">
         {events.map((event) => {
@@ -94,7 +94,7 @@ export default function EventsSection() {
             <Link
               key={event.id}
               href={`/evenements/${event.slug}`}
-              className="group flex flex-col gap-4 sm:h-72 sm:flex-row sm:items-stretch">
+              className="group flex flex-col gap-4 sm:h-72 sm:flex-row sm:items-stretch ">
               <div className="relative h-56 w-full overflow-hidden bg-neutral-100 sm:h-full sm:w-4/9 sm:shrink-0">
                 {cover ? (
                   <Image
@@ -111,13 +111,27 @@ export default function EventsSection() {
                 )}
               </div>
               <div className="flex flex-1 flex-col overflow-hidden">
-                <h3 className="text-lg font-medium">{event.title}</h3>
+                <div className="pt-5 sm:px-0 pb-3 ">
+                <h2 className="text-4xl   font-medium font-serif">{event.title}</h2>
+                </div>
                 {event.description && (
-                  <p className="mt-2 text-sm text-neutral-500">
+                  <p className="mt-2 text-sm text-neutral-500 ">
                     {event.description}
                   </p>
                 )}
+                <div className="mt-12 grid grid-cols-3 gap-2">
+   
+        <span
+          key={"love"}
+          className="rounded-full bg-[#1D1D1D]/200 px-3 py-1 text-center text-xs text-white text-foreground "
+        >
+         love
+        </span>
+  
+    </div>
               </div>
+
+              
             </Link>
 
           )
