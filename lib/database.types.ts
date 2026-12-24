@@ -44,6 +44,7 @@ export type Database = {
           id: string
           music_url: string | null
           slug: string
+          themes: string[] | null
           title: string
         }
         ComputedFields: never
@@ -54,6 +55,7 @@ export type Database = {
           id?: string
           music_url?: string | null
           slug: string
+          themes?: string[] | null
           title: string
         }
         Update: {
@@ -63,6 +65,7 @@ export type Database = {
           id?: string
           music_url?: string | null
           slug?: string
+          themes?: string[] | null
           title?: string
         }
         Relationships: [

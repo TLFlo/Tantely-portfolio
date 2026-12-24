@@ -1,5 +1,6 @@
 'use client'
 
+import Image from "next/image"
 import { useSearchParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { supabase } from '@/lib/supabase'
@@ -17,6 +18,13 @@ type RawMedia = {
   width: number | null
   height: number | null
   category: { id: string; name: string; slug: string } | null
+}
+
+const CATEGORY_INTROS: Record<string, string> = {
+  evenementiel: "Des instants capturés sur le vif, entre émotion et spontanéité.",
+  portrait: "Des visages, des regards, des histoires qui se racontent en silence.",
+  paysage: "La lumière, l'espace, et le silence des lieux qui nous entourent.",
+  // ajoute les autres catégories ici
 }
 
 export default function PortfolioImagesContent() {
@@ -90,12 +98,34 @@ export default function PortfolioImagesContent() {
   }, [categorySlug])
 
   return (
+    <>
+      <div className="relative h-48 w-full overflow-hidden sm:h-56 md:h-64">
+        <Image
+          src="/images/salle.jpg"
+          alt="Bannière"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+        />
 
-      <div className="mx-auto w-full max-w-7xl px-6 py-24">
+        {/* Overlay sombre pour la lisibilité */}
+        <div className="absolute inset-0 bg-black/40" />
 
-   <CategoryNav activeSlug={categorySlug} />
+        {/* Texte centré, plus grand */}
+        <div className="absolute inset-0 flex items-center justify-center px-6">
+          <p className="max-w-4xl text-center text-3xl italic text-white font-serif sm:text-4xl md:text-5xl">
+            {categorySlug
+              ? CATEGORY_INTROS[categorySlug] ?? "Découvrez une sélection de photographies."
+              : "Explorez l'ensemble du portfolio."}
+          </p>
+        </div>
+      </div>
+<div className="mx-auto w-full max-w-7xl px-6 pt-5 pb-24">
+
+        <CategoryNav activeSlug={categorySlug} />
         {loading && (
-          <div className="columns-1 gap-2 sm:columns-2 md:gap-3 lg:columns-3 xl:columns-4">
+          <div className="columns-1 gap-2 sm:columns-2 md:gap-3 lg:columns-3 xl:columns-4 ">
             {Array.from({ length: 8 }).map((_, i) => (
               <div
                 key={i}
@@ -119,17 +149,13 @@ export default function PortfolioImagesContent() {
 
         )}
         {/* Hors du max-w-7xl : prend toute la largeur */}
-      {categorySlug === 'evenementiel' && (
-       
+        {categorySlug === 'evenementiel' && (
+
           <EventsSection />
-       
-      )}
+
+        )}
       </div>
 
-
-      
-
-
-
+    </>
   )
 }

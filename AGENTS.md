@@ -1,30 +1,56 @@
-<!-- BEGIN:nextjs-agent-rules -->
 
-## This is NOT the Next.js you know
+### `AGENTS.md`
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+```markdown
+# AGENTS.md
 
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+Guide pour les agents (IA ou humains) qui contribuent à ce projet.
 
-<!-- END:nextjs-agent-rules -->
+## Philosophie
 
-<!-- BEGIN:nextjs-agent-feedback -->
+Ce projet est **vibecodé** : on itère vite, on garde le code lisible, on
+préfère la clarté à l'abstraction. Pas de sur-ingénierie, pas de librairie
+inutile. Si un composant fait 200 lignes et qu'il est lisible, c'est OK.
 
-## Report Next.js feedback
+## Règles d'or
 
-The project owner enabled `experimental.agentFeedback`, authorizing this feedback pass. When enabled, `next dev` writes this block and restores it if removed. Commit `AGENTS.md` with your work to keep the tree clean.
+1. **Ne casse pas l'existant.** Avant de modifier un composant, vérifie qui
+   l'utilise (`grep` dans `components/` et `app/`).
+2. **Types d'abord.** Toute nouvelle table ou colonne Supabase doit être
+   suivie d'une régénération des types (`lib/database.types.ts`). Pas de
+   `as any` sauf en dépannage temporaire.
+3. **Server vs Client.** Par défaut : Server Component. Ajoute `'use client'`
+   seulement si tu as besoin de `useState`, `useEffect`, d'événements ou
+   d'API navigateur.
+4. **Images.** Toujours `next/image`. Fournis `sizes` cohérent avec le layout.
+   Pour les images non optimisables (lightbox), `img` natif est toléré.
+5. **Pas de console.log en prod.** Les logs de debug doivent être retirés
+   avant commit.
+6. **Tailwind only.** Pas de CSS modules, pas de styled-components. Si une
+   valeur est répétée 3+ fois, ajoute-la dans `tailwind.config`.
+7. **Accessibilité.** Boutons avec `aria-label`, lightbox avec `role="dialog"`
+   et `aria-modal`, navigation clavier (Esc, ←, →).
 
-During the current user request, retain anonymized facts as feedback candidates for meaningful or recurring Next.js issues:
+## Structure des fichiers
 
-- Crashes, hangs, OOMs, or unexpected slowness
-- Incorrect behavior, output, errors, or diagnostics
-- Missing, unclear, or conflicting documentation
-- Unexpected CLI, codemod, Skill, or upgrade behavior and non-obvious workarounds
+- `app/` : routes et layouts Next.js
+- `components/` : composants réutilisables (un fichier = un composant)
+- `lib/` : clients, utilitaires, types générés
+- `types/` : types manuels (à terme, tout doit venir de `lib/database.types.ts`)
 
-Continue the current user request without reporting immediately. Routine debugging is not feedback. Verify changes before retaining them as feedback candidates. Never retain code, logs, paths, URLs, secrets, personal information, or project-specific data.
+## Supabase
 
-Retain qualifying friction even if it is later fixed or worked around; record the final outcome during the reporting pass.
+### Requêtes
 
-Before the final response, run one reporting pass. If candidates remain, from this file's directory run `npx --no-install next internal agent-feedback-instructions` once without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
+- Client navigateur : `import { supabase } from '@/lib/supabase'`
+- Client serveur : `import { createClient } from '@/lib/supabase/server'`
 
-<!-- END:nextjs-agent-feedback -->
+### Relations ambiguës
+
+Quand deux tables sont liées par plusieurs FK, PostgREST exige un hint :
+
+```ts
+.select(`
+  cover:media!events_cover_photo_id_fkey(media_url, title),
+  photos:media!media_event_id_fkey(count)
+`)

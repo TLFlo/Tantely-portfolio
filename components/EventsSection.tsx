@@ -13,6 +13,7 @@ interface EventRow {
   music_url: string | null
   cover: { src: string; title: string } | null   // ← objet, plus tableau
   photos: { count: number }[]
+  themes: string[]
 }
 
 export default function EventsSection() {
@@ -30,7 +31,7 @@ export default function EventsSection() {
       const { data, error } = await supabase
         .from('events')
         .select(`
-    id, title, slug, description, music_url,
+    id, title, slug, description, music_url,themes,
     cover:media!events_cover_photo_id_fkey(media_url, title),
     photos:media!media_event_id_fkey(count)
   `)
@@ -53,6 +54,7 @@ export default function EventsSection() {
             ? { src: e.cover.media_url, title: e.cover.title }
             : null,
           photos: e.photos ?? [],
+          themes: e.themes ?? [],
         }))
         setEvents(normalized as EventRow[])
       }
@@ -112,26 +114,32 @@ export default function EventsSection() {
               </div>
               <div className="flex flex-1 flex-col overflow-hidden">
                 <div className="pt-5 sm:px-0 pb-3 ">
-                <h2 className="text-4xl   font-medium font-serif">{event.title}</h2>
+                  <h2 className="text-4xl   font-medium font-serif">{event.title}</h2>
                 </div>
                 {event.description && (
                   <p className="mt-2 text-sm text-neutral-500 ">
                     {event.description}
                   </p>
                 )}
-                <div className="mt-12 grid grid-cols-3 gap-2">
-   
-        <span
-          key={"love"}
-          className="rounded-full bg-[#1D1D1D]/200 px-3 py-1 text-center text-xs text-white text-foreground "
-        >
-         love
-        </span>
-  
-    </div>
-              </div>
-
               
+
+                  {event.themes && event.themes.length > 0 && (
+                    <div className="mt-10 grid grid-cols-3 gap-2">
+                      {event.themes.map((theme) => (
+                        <span
+                          key={theme}
+                          className="rounded-full bg-[#1D1D1D] px-3 py-1 text-center text-xs text-white"
+                        >
+                          {theme}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
+                </div>
+           
+
+
             </Link>
 
           )
