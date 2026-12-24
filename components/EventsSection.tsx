@@ -95,7 +95,7 @@ export default function EventsSection() {
 
             <Link
               key={event.id}
-              href={`/evenements/${event.slug}`}
+              href={`/portfolio/evenements/${event.id}`}
               className="group flex flex-col gap-4 sm:h-72 sm:flex-row sm:items-stretch ">
               <div className="relative h-56 w-full overflow-hidden bg-neutral-100 sm:h-full sm:w-4/9 sm:shrink-0">
                 {cover ? (
