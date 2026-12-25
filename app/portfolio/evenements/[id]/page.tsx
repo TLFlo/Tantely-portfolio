@@ -2,8 +2,9 @@
 import { Suspense } from 'react'
 import { notFound } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
-import AlbumGallery, {Photo} from '@/components/AlbumGallery'
+import AlbumGallery, { Photo } from '@/components/AlbumGallery'
 import MusicPlayer from '@/components/MusicPlayer'
+import HeroBanner from '@/components/HeroBanner'
 
 async function EventContent({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
@@ -11,9 +12,10 @@ async function EventContent({ params }: { params: Promise<{ id: string }> }) {
   const { data: event, error } = await supabase
     .from('events')
     .select(`
-      id, title, description, music_url,
-      media:media!media_event_id_fkey(id, title, media_url, width, height, year)
-    `)
+    id, title, description, music_url,
+    cover:media!events_cover_photo_id_fkey(media_url, title),
+    media:media!media_event_id_fkey(id, title, media_url, width, height, year)
+  `)
     .eq('id', id)
     .single()
 
@@ -27,16 +29,24 @@ async function EventContent({ params }: { params: Promise<{ id: string }> }) {
     height: m.height,
     year: m.year,
   }))
+  const cover = event.cover
+    ? { src: event.cover.media_url, title: event.cover.title }
+    : null
 
   return (
+    <>
+    {cover && (
+      <HeroBanner
+        src={cover.src}
+        alt={cover.title}
+        title={event.title}
+        subtitle={event.description ?? undefined}
+      />
+    )}
     <main className="mx-auto w-full max-w-7xl px-6 py-12">
-      <header className="mb-8">
-        <h1 className="text-2xl font-medium">{event.title}</h1>
-        {event.description && (
-          <p className="mt-2 text-sm text-neutral-600">{event.description}</p>
-        )}
-      </header>
+ 
 
+     
       {event.music_url && <MusicPlayer src={event.music_url} />}
 
       {photos.length > 0 ? (
@@ -47,6 +57,7 @@ async function EventContent({ params }: { params: Promise<{ id: string }> }) {
         </p>
       )}
     </main>
+    </>
   )
 }
 

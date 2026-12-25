@@ -69,7 +69,7 @@ export default function EditorialGallery({ photos }: EditorialGalleryProps) {
   const activePhoto = activeIndex !== null ? photos[activeIndex] : null
 
   return (
-    <div className="w-full">
+    <div className="w-full mt-2">
       <div
         className="
           columns-1

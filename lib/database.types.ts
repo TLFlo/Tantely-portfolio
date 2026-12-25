@@ -78,6 +78,36 @@ export type Database = {
           },
         ]
       }
+      hero_slides: {
+        Row: {
+          created_at: string | null
+          id: string
+          media_id: string | null
+          position: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string | null
+          id?: string
+          media_id?: string | null
+          position?: number
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          media_id?: string | null
+          position?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "hero_slides_media_id_fkey"
+            columns: ["media_id"]
+            isOneToOne: false
+            referencedRelation: "media"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       media: {
         Row: {
           category_id: string | null

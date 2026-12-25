@@ -96,7 +96,9 @@ export function SiteFooter() {
                   Me contacter
                 </Link>
               </li>
+              <li> 034 97 435 32</li>
             </ul>
+
           </div>
 
           {/* Colonne 4 : Grand appel à l'action */}

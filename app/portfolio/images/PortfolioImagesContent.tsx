@@ -8,7 +8,6 @@ import EditorialGallery, { Photo } from '@/components/EditorialGallery'
 import CategoryNav from '@/components/CategoryNav'
 import EventsSection from '@/components/EventsSection'
 
-
 type RawMedia = {
   id: string
   title: string
@@ -121,7 +120,7 @@ export default function PortfolioImagesContent() {
           </p>
         </div>
       </div>
-<div className="mx-auto w-full max-w-7xl px-6 pt-5 pb-24">
+<div className="mx-auto w-full max-w-7xl mt-5 ">
 
         <CategoryNav activeSlug={categorySlug} />
         {loading && (
@@ -154,6 +153,7 @@ export default function PortfolioImagesContent() {
           <EventsSection />
 
         )}
+        
       </div>
 
     </>
