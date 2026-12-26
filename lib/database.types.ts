@@ -113,12 +113,15 @@ export type Database = {
           category_id: string | null
           created_at: string
           display_order: number | null
+          duration: string | null
           event_id: string | null
           height: number | null
           id: string
           is_favorite: boolean | null
+          is_featured: boolean | null
           media_type: string | null
           media_url: string
+          poster_url: string | null
           title: string
           width: number | null
           year: string | null
@@ -128,12 +131,15 @@ export type Database = {
           category_id?: string | null
           created_at?: string
           display_order?: number | null
+          duration?: string | null
           event_id?: string | null
           height?: number | null
           id?: string
           is_favorite?: boolean | null
+          is_featured?: boolean | null
           media_type?: string | null
           media_url: string
+          poster_url?: string | null
           title: string
           width?: number | null
           year?: string | null
@@ -142,12 +148,15 @@ export type Database = {
           category_id?: string | null
           created_at?: string
           display_order?: number | null
+          duration?: string | null
           event_id?: string | null
           height?: number | null
           id?: string
           is_favorite?: boolean | null
+          is_featured?: boolean | null
           media_type?: string | null
           media_url?: string
+          poster_url?: string | null
           title?: string
           width?: number | null
           year?: string | null
@@ -168,6 +177,34 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      messages: {
+        Row: {
+          created_at: string | null
+          email: string
+          id: string
+          message: string
+          name: string
+          phone: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string | null
+          email: string
+          id?: string
+          message: string
+          name: string
+          phone?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          email?: string
+          id?: string
+          message?: string
+          name?: string
+          phone?: string | null
+        }
+        Relationships: []
       }
     }
     Views: {

@@ -32,3 +32,65 @@ body {
   background: var(--contrast);
   color: var(--foreground);
 }
+
+
+@keyframes label-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) ;
+  }
+}
+
+
+.animated-label {
+  display: inline-block;
+  padding: 12px 18px;
+  overflow: visible;
+  vertical-align: middle;
+}
+
+.animated-label-inner {
+  display: inline-block;
+  white-space: nowrap;
+  color: #DB9200;
+  font-family: var(--font-serif);
+  font-size: 30px;
+  font-style: italic;
+ 
+}
+
+.animated-letter {
+  display: inline-block;
+  opacity: 0;
+  animation: letter-appear 2.5s ease-in-out infinite;
+}
+
+@keyframes letter-appear {
+  0%, 100% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  10%, 75% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes loading-bar {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+.animate-loading-bar {
+  animation: loading-bar 1.4s ease-in-out infinite;
+}

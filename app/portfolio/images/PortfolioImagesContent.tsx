@@ -53,6 +53,7 @@ export default function PortfolioImagesContent() {
             category:categories!inner ( id, name, slug )
           `)
           .eq('categories.slug', categorySlug)
+          .eq('media_type', 'photo')
           .order('created_at', { ascending: false })
           .limit(100)
 
@@ -65,6 +66,7 @@ export default function PortfolioImagesContent() {
             id, title, year, media_url, media_type, width, height,
             category:categories ( id, name, slug )
           `)
+          .eq('media_type', 'photo')
           .order('created_at', { ascending: false })
           .limit(100)
 
@@ -120,7 +122,7 @@ export default function PortfolioImagesContent() {
           </p>
         </div>
       </div>
-<div className="mx-auto w-full max-w-7xl mt-5 ">
+      <div className="mx-auto w-full max-w-7xl mt-5 ">
 
         <CategoryNav activeSlug={categorySlug} />
         {loading && (
@@ -153,7 +155,7 @@ export default function PortfolioImagesContent() {
           <EventsSection />
 
         )}
-        
+
       </div>
 
     </>

@@ -1,7 +1,52 @@
+'use client'
+
 import Image from "next/image";
 import { FaInstagram, FaFacebookF } from "react-icons/fa";
+import { useState } from "react";
+import { supabase } from "@/lib/supabase";
 
 export default function ContactSection() {
+  const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setLoading(true);
+    setError(null);
+    setSuccess(false);
+
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+
+    const payload = {
+      name: String(formData.get("name") ?? "").trim(),
+      email: String(formData.get("email") ?? "").trim(),
+      phone: String(formData.get("phone") ?? "").trim() || null,
+      message: String(formData.get("message") ?? "").trim(),
+    };
+
+    if (!payload.name || !payload.email || !payload.message) {
+      setError("Merci de remplir les champs obligatoires.");
+      setLoading(false);
+      return;
+    }
+
+    const { error: insertError } = await supabase
+      .from("messages")
+      .insert(payload);
+
+    setLoading(false);
+
+    if (insertError) {
+      setError("Une erreur est survenue. Merci de réessayer.");
+      return;
+    }
+
+    setSuccess(true);
+    form.reset();
+  }
+
   return (
     <div className="mx-auto w-full max-w-6xl px-6 pb-4 pt-5">
       <div className="mx-auto grid w-full max-w-6xl items-stretch gap-10 md:grid-cols-2 md:gap-14">
@@ -34,28 +79,26 @@ export default function ContactSection() {
 
           {/* COORDONNÉES ET RÉSEAUX */}
           <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
-            {/* CONTACT */}
             <div className="flex flex-col gap-3">
               <p className="text-[10px] tracking-[0.2em] text-foreground/40">
                 Je suis disponible via
               </p>
 
               <a
-                href="tel:+261XXXXXXXXX"
+                href="tel:+261349743532"
                 className="w-fit text-sm transition-opacity hover:opacity-50"
               >
-                +261 XX XX XXX XX
+                +261 34 97 435 32
               </a>
 
               <a
-                href="mailto:contact@tantely.com"
+                href="mailto:andrianjafyt27@gmail.com"
                 className="w-fit text-sm transition-opacity hover:opacity-50"
               >
-                contact@tantely.com
+                andrianjafyt27@gmail.com
               </a>
             </div>
 
-            {/* SOCIAL MEDIA */}
             <div className="flex flex-col gap-3 sm:items-end">
               <p className="text-[10px] tracking-[0.2em] text-foreground/40">
                 Suivez-moi sur
@@ -73,7 +116,7 @@ export default function ContactSection() {
                 </a>
 
                 <a
-                  href="https://www.facebook.com/"
+                  href="https://web.facebook.com/tantely.maminiaina.andrianjafy"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Facebook"
@@ -85,11 +128,10 @@ export default function ContactSection() {
             </div>
           </div>
 
-          {/* SÉPARATEUR */}
           <div className="h-px w-full bg-foreground/15" />
 
           {/* FORMULAIRE */}
-          <form className="flex w-full flex-col gap-4">
+          <form onSubmit={handleSubmit} className="flex w-full flex-col gap-4">
             {/* NAME */}
             <label className="flex flex-col gap-1">
               <span className="text-[10px] uppercase tracking-[0.18em] text-foreground/50">
@@ -99,6 +141,7 @@ export default function ContactSection() {
                 type="text"
                 name="name"
                 autoComplete="name"
+                required
                 className="w-full border-b border-foreground/20 bg-transparent py-2 text-sm leading-6 outline-none transition-colors focus:border-foreground"
               />
             </label>
@@ -112,6 +155,7 @@ export default function ContactSection() {
                 type="email"
                 name="email"
                 autoComplete="email"
+                required
                 className="w-full border-b border-foreground/20 bg-transparent py-2 text-sm leading-6 outline-none transition-colors focus:border-foreground"
               />
             </label>
@@ -137,17 +181,27 @@ export default function ContactSection() {
               <textarea
                 name="message"
                 rows={3}
+                required
                 className="w-full resize-none border-b border-foreground/20 bg-transparent py-2 text-sm leading-6 outline-none transition-colors focus:border-foreground"
               />
             </label>
+
+            {/* Messages d'état */}
+            {error && <p className="text-xs text-red-500">{error}</p>}
+            {success && (
+              <p className="text-xs text-green-600">
+                Merci, votre message a bien été envoyé.
+              </p>
+            )}
 
             {/* SUBMIT */}
             <div className="flex justify-end">
               <button
                 type="submit"
-                className="mt-2 w-fit bg-contrast px-8 py-3 text-[10px] uppercase tracking-[0.22em] text-foreground transition-opacity hover:opacity-70"
+                disabled={loading}
+                className="mt-2 w-fit bg-contrast px-8 py-3 text-[10px] uppercase tracking-[0.22em] text-foreground transition-opacity hover:opacity-70 disabled:cursor-not-allowed disabled:opacity-40"
               >
-                Envoyer ↗
+                {loading ? "Envoi…" : "Envoyer ↗"}
               </button>
             </div>
           </form>

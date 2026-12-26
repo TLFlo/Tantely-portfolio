@@ -20,8 +20,7 @@ export default function HeroSlideshow({
   eyebrow = 'Photographer',
   title,
   subtitle,
-  ctaHref = '/work',
-  ctaLabel = 'View work',
+  
 }: HeroSlideshowProps) {
   const [active, setActive] = useState(0)
 
@@ -73,12 +72,7 @@ export default function HeroSlideshow({
         <p className="mt-8 max-w-md text-sm leading-7 text-white/80">
           {subtitle ?? 'A photography practice centered on light, people, and place.'}
         </p>
-        <Link
-          href={ctaHref}
-          className="mt-10 inline-flex w-fit text-[11px] uppercase tracking-[0.22em] text-white underline decoration-white/60 decoration-1 underline-offset-8 transition-colors hover:decoration-white"
-        >
-          {ctaLabel}
-        </Link>
+       
       </div>
     </section>
   )
