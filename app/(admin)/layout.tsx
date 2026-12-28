@@ -22,7 +22,7 @@ export default async function AdminLayout({
   return (
     <div className="min-h-screen bg-neutral-50">
       <AdminSidebar />
-      {/* Sur desktop : marge à gauche de 64 (w-64 de la sidebar) */}
+    
       <main className="lg:pl-64">
         <div className="p-6 lg:p-8">{children}</div>
       </main>
