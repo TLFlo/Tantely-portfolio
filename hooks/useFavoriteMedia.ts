@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { supabase } from '@/lib/supabase'
-import type { Database } from '@/types/supabase'
+import type { Database } from '@/lib/database.types'
 
 type MediaRow = Database['public']['Tables']['media']['Row']
 type CategoryRow = Pick<

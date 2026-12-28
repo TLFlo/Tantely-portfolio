@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
-import { Instrument_Sans, Instrument_Serif } from "next/font/google";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
+import { Cormorant_Garamond, Manrope } from "next/font/google";
 
 const cormorantGaramond = Cormorant_Garamond({
   variable: "--font-cormorant-garamond",
@@ -23,19 +20,20 @@ export const metadata: Metadata = {
     template: "%s — Tantely",
   },
   description: "Selected photography by Tantely.",
+  icons: {
+    icon: "/icon.png",
+    apple: "/logo.png",
+  },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
       className={`${cormorantGaramond.variable} ${manrope.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-background font-sans text-foreground">
-        <SiteHeader />
-        <main className="flex-1">{children}</main>
-        <div className="mx-auto w-full max-w-7xl px-6 py-5 md:px-10 md:py-6"/>
-        <SiteFooter />
+      <body className="min-h-full bg-background font-sans text-foreground">
+        {children}
       </body>
     </html>
   );
