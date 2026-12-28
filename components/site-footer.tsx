@@ -25,7 +25,7 @@ const socialLinks = [
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto border-t border-foreground/10">
+    <footer className="mt-auto border-t border-foreground/10 ">
       <div className="mx-auto w-full max-w-7xl px-6 py-5 md:px-10 md:py-6">
 
         {/* Partie supérieure */}
@@ -96,7 +96,7 @@ export function SiteFooter() {
           <div className="flex flex-col items-start justify-start md:items-end">
             <Link
               href="/contact"
-              className="group font-serif text-2xl leading-tight transition-opacity hover:opacity-60 sm:text-3xl lg:text-right xl:text-4xl"
+              className="group font-serif text-4xl leading-tight transition-opacity hover:opacity-60 sm:text-3xl lg:text-right xl:text-5xl"
             >
               Contactez-moi
             </Link>
@@ -104,11 +104,18 @@ export function SiteFooter() {
         </div>
 
         {/* Ligne inférieure */}
-        <div className="mt-5 flex flex-col gap-2 border-t border-foreground/10 pt-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[9px] uppercase tracking-[0.16em] text-foreground/50">
-            © 2026 Tantely — Tous droits réservés
-          </p>
-        </div>
+       <div className="mt-5 flex flex-col gap-2 border-t border-foreground/10 pt-3 sm:flex-row sm:items-center sm:justify-between">
+  <p className="text-[9px] uppercase tracking-[0.16em] text-foreground/50">
+    © 2026 Tantely — Tous droits réservés
+  </p>
+
+  <a
+    href="mailto:louisefloridat@gmail.com"
+    className="text-[9px] uppercase tracking-[0.16em] text-foreground/50 transition-colors duration-300 hover:text-[#DB9200]"
+  >
+    Site développé par <span className="font-semibold">Brik</span>
+  </a>
+</div>
 
       </div>
     </footer>

@@ -34,6 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col bg-background font-sans text-foreground">
         <SiteHeader />
         <main className="flex-1">{children}</main>
+        <div className="mx-auto w-full max-w-7xl px-6 py-5 md:px-10 md:py-6"/>
         <SiteFooter />
       </body>
     </html>
