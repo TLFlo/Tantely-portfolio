@@ -54,6 +54,7 @@ export default function PortfolioImagesContent() {
           `)
           .eq('categories.slug', categorySlug)
           .eq('media_type', 'photo')
+          .order('display_order', { ascending: true })
           .order('created_at', { ascending: false })
           .limit(100)
 
@@ -67,6 +68,7 @@ export default function PortfolioImagesContent() {
             category:categories ( id, name, slug )
           `)
           .eq('media_type', 'photo')
+          .order('display_order', { ascending: true })
           .order('created_at', { ascending: false })
           .limit(100)
 
@@ -97,6 +99,25 @@ export default function PortfolioImagesContent() {
     run()
     return () => { cancelled = true }
   }, [categorySlug])
+
+
+  // Scroll vers le hash (#events) une fois les données chargées
+useEffect(() => {
+  if (loading) return
+
+  const saved = sessionStorage.getItem("portfolioScrollY")
+  if (!saved) return
+
+  // Attend que le DOM soit stable (EventsSection rendu)
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: Number(saved), behavior: "instant" })
+      sessionStorage.removeItem("portfolioScrollY")
+    })
+  })
+}, [loading, categorySlug])
+
+
 
   return (
     <>
@@ -150,10 +171,8 @@ export default function PortfolioImagesContent() {
 
         )}
         {/* Hors du max-w-7xl : prend toute la largeur */}
-        {categorySlug === 'evenementiel' && (
-
+        {(categorySlug === null || categorySlug === 'evenementiel') && (
           <EventsSection />
-
         )}
 
       </div>

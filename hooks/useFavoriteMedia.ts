@@ -31,6 +31,7 @@ export function useFavoriteMedia() {
           `)
         .eq('is_favorite', true)
         // .order('created_at', { ascending: false })
+        .order('display_order', { ascending: true })
         .limit(50)
 
       if (cancelled) return

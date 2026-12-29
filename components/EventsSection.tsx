@@ -83,9 +83,9 @@ export default function EventsSection() {
 
 
   return (
-    <section className="mt-16 border-t border-neutral-200 pt-12">
+    <section id="events" className="mt-16 border-t border-neutral-200 pt-12">
       <h2 className="mb-6 text-xs uppercase tracking-widest text-neutral-400">
-        Albums
+        Collection
       </h2>
       <div className="grid grid-cols-1 gap-20">
         {events.map((event) => {
@@ -96,6 +96,9 @@ export default function EventsSection() {
             <Link
               key={event.id}
               href={`/portfolio/evenements/${event.id}`}
+              onClick={() => {
+                sessionStorage.setItem("portfolioScrollY", String(window.scrollY))
+              }}
               className="group flex flex-col gap-4 sm:h-72 sm:flex-row sm:items-stretch ">
               <div className="relative h-56 w-full overflow-hidden bg-neutral-100 sm:h-full sm:w-4/9 sm:shrink-0">
                 {cover ? (
@@ -121,23 +124,23 @@ export default function EventsSection() {
                     {event.description}
                   </p>
                 )}
-              
 
-                  {event.themes && event.themes.length > 0 && (
-                    <div className="mt-10 grid grid-cols-3 gap-2">
-                      {event.themes.map((theme) => (
-                        <span
-                          key={theme}
-                          className="rounded-full bg-[#1D1D1D] px-3 py-1 text-center text-xs text-white"
-                        >
-                          {theme}
-                        </span>
-                      ))}
-                    </div>
-                  )}
 
-                </div>
-           
+                {event.themes && event.themes.length > 0 && (
+                  <div className="mt-10 grid grid-cols-3 gap-2">
+                    {event.themes.map((theme) => (
+                      <span
+                        key={theme}
+                        className="rounded-full bg-[#1D1D1D] px-3 py-1 text-center text-xs text-white"
+                      >
+                        {theme}
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+              </div>
+
 
 
             </Link>

@@ -45,7 +45,7 @@ export default function EventsPage() {
     fetchEvents()
   }, [])
 
-  // Charge les photos associées à l'événement en cours d'édition
+  // Charge les photos associées à l'collection en cours d'édition
   const fetchEventPhotos = async (eventId: string) => {
     const { data, error } = await supabase
       .from("media")
@@ -122,14 +122,14 @@ export default function EventsPage() {
           setError(error.message)
           return
         }
-        setSuccess("Événement mis à jour")
+        setSuccess("Collection mise à jour")
       } else {
         const { error } = await supabase.from("events").insert(payload)
         if (error) {
           setError(error.message)
           return
         }
-        setSuccess("Événement créé")
+        setSuccess("Collection créée")
       }
 
       resetForm()
@@ -160,14 +160,14 @@ export default function EventsPage() {
       setError(error.message)
       return
     }
-    setSuccess("Événement supprimé")
+    setSuccess("Collection supprimée")
     setDeleteConfirm(null)
     fetchEvents()
   }
 
   return (
     <div className="p-6">
-      <h1 className="text-2xl font-bold mb-6">Événements</h1>
+      <h1 className="text-2xl font-bold mb-6">Collections</h1>
 
       {success && <div className="bg-green-100 text-green-800 p-3 rounded mb-4">{success}</div>}
       {error && <div className="bg-red-100 text-red-800 p-3 rounded mb-4">{error}</div>}
@@ -175,7 +175,7 @@ export default function EventsPage() {
       {/* FORMULAIRE (création + édition inline) */}
       <div className="mb-8 border rounded p-4">
         <h2 className="text-lg font-medium mb-3">
-          {editing ? "Modifier l'événement" : "Ajouter un événement"}
+          {editing ? "Modifier la collection" : "Ajouter une collection"}
         </h2>
 
         <form onSubmit={handleSave}>
@@ -232,7 +232,7 @@ export default function EventsPage() {
                 </select>
                 {eventPhotos.length === 0 && (
                   <p className="mt-2 text-xs text-gray-500">
-                    Aucune photo associée à cet événement. Ajoutez des photos depuis la page Photos.
+                    Aucune photo associée à cette collection. Ajoutez des photos depuis la page Photos.
                   </p>
                 )}
               </div>
@@ -312,7 +312,7 @@ export default function EventsPage() {
 
       {/* LISTE */}
       <div className="mt-8">
-        <h2 className="text-lg font-medium mb-3">Gérer les événements</h2>
+        <h2 className="text-lg font-medium mb-3">Gérer les Collections</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {events.map((event) => (
             <div key={event.id} className="bg-white rounded-lg p-4 shadow-sm border border-gray-200">
@@ -340,7 +340,7 @@ export default function EventsPage() {
       {deleteConfirm && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
           <div className="bg-white rounded-lg p-8 max-w-md w-full shadow-xl">
-            <h3 className="text-xl font-bold mb-4">Supprimer l&apos;événement</h3>
+            <h3 className="text-xl font-bold mb-4">Supprimer la collection</h3>
             <p className="text-gray-600 mb-6">
               Voulez-vous vraiment supprimer «&nbsp;<strong>{deleteConfirm.title}</strong>&nbsp;» ?
             </p>

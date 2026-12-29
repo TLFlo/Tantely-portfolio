@@ -225,13 +225,13 @@ export default function PhotosPage() {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium mb-2">Evenement associé (optionnel)</label>
+              <label className="block text-sm font-medium mb-2">Collection associée (optionnel)</label>
               <select
                 value={form.event_id || ""}
                 onChange={(e) => setForm({ ...form, event_id: e.target.value || null })}
                 className="w-full border rounded px-3 py-2"
               >
-                <option value="">-- Aucun événement --</option>
+                <option value="">-- Aucune collection --</option>
                 {events.map((ev) => (
                   <option key={ev.id} value={ev.id}>{ev.title}</option>
                 ))}

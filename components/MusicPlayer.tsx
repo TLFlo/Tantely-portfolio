@@ -69,7 +69,7 @@ export default function MusicPlayer({ src }: { src: string }) {
       />
       <button
         onClick={toggle}
-        className="flex h-12 w-12 items-center justify-center rounded-full bg-[#D4AF37] text-white shadow-lg transition hover:scale-105"
+       className="flex h-9 w-9 items-center justify-center rounded-full bg-foreground/100 text-background shadow-lg transition hover:scale-105"
         aria-label={playing ? 'Pause' : 'Lecture'}
       >
         {playing ? (

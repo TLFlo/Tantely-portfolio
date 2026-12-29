@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 
 export interface Photo {
   id: string
@@ -26,6 +26,49 @@ function getAspectRatio(photo: Photo, index: number): number {
   if (index % 4 === 0) return 1
   return 3 / 4
 }
+
+function RevealOnScroll({
+  children,
+  index,
+}: {
+  children: React.ReactNode
+  index: number
+}) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [visible, setVisible] = useState(false)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true)
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
+    )
+
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <div
+      ref={ref}
+      className={`
+        transition-all duration-700 ease-out
+        ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}
+      `}
+      style={{ transitionDelay: `${Math.min(index * 60, 400)}ms` }}
+    >
+      {children}
+    </div>
+  )
+}
+
 
 export default function EditorialGallery({ photos }: EditorialGalleryProps) {
   const [failed, setFailed] = useState<Record<string, true>>({})
@@ -68,6 +111,8 @@ export default function EditorialGallery({ photos }: EditorialGalleryProps) {
 
   const activePhoto = activeIndex !== null ? photos[activeIndex] : null
 
+
+
   return (
     <div className="w-full mt-2">
       <div
@@ -84,34 +129,35 @@ export default function EditorialGallery({ photos }: EditorialGalleryProps) {
           const aspectRatio = getAspectRatio(photo, index)
 
           return (
-            <figure
-              key={photo.id}
-              onClick={() => setActiveIndex(index)}
-              className="
-                group relative mb-2 md:mb-3
-                break-inside-avoid
-                overflow-hidden bg-neutral-100 cursor-pointer
-              "
-              style={{ aspectRatio: `${aspectRatio}` }}
-            >
-              {failed[photo.id] ? (
-                <div className="absolute inset-0 flex items-center justify-center text-xs uppercase tracking-widest text-neutral-400">
-                  Image indisponible
-                </div>
-              ) : (
-                <Image
-                  src={photo.src}
-                  alt={photo.title}
-                  fill
-                  priority={index < 4}
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                  onError={() =>
-                    setFailed((s) => ({ ...s, [photo.id]: true }))
-                  }
-                />
-              )}
-            </figure>
+            <RevealOnScroll key={photo.id} index={index}>
+              <figure
+                onClick={() => setActiveIndex(index)}
+                className="
+          group relative mb-2 md:mb-3
+          break-inside-avoid
+          overflow-hidden bg-neutral-100 cursor-pointer
+        "
+                style={{ aspectRatio: `${aspectRatio}` }}
+              >
+                {failed[photo.id] ? (
+                  <div className="absolute inset-0 flex items-center justify-center text-xs uppercase tracking-widest text-neutral-400">
+                    Image indisponible
+                  </div>
+                ) : (
+                  <Image
+                    src={photo.src}
+                    alt={photo.title}
+                    fill
+                    priority={index < 4}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    onError={() =>
+                      setFailed((s) => ({ ...s, [photo.id]: true }))
+                    }
+                  />
+                )}
+              </figure>
+            </RevealOnScroll>
           )
         })}
       </div>

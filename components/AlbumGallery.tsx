@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 
 export interface Photo {
   id: string
@@ -25,6 +25,48 @@ function getAspectRatio(photo: Photo, index: number): number {
   if (index % 6 === 0) return 4 / 3
   if (index % 4 === 0) return 1
   return 3 / 4
+}
+
+function RevealOnScroll({
+  children,
+  index,
+}: {
+  children: React.ReactNode
+  index: number
+}) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [visible, setVisible] = useState(false)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true)
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
+    )
+
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <div
+      ref={ref}
+      className={`
+        transition-all duration-700 ease-out
+        ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}
+      `}
+      style={{ transitionDelay: `${Math.min(index * 60, 400)}ms` }}
+    >
+      {children}
+    </div>
+  )
 }
 
 export default function AlbumGallery({ photos }: EditorialGalleryProps) {
@@ -83,6 +125,7 @@ export default function AlbumGallery({ photos }: EditorialGalleryProps) {
           const aspectRatio = getAspectRatio(photo, index)
 
           return (
+            <RevealOnScroll key={photo.id} index={index}>
             <figure
               key={photo.id}
               onClick={() => setActiveIndex(index)}
@@ -111,6 +154,7 @@ export default function AlbumGallery({ photos }: EditorialGalleryProps) {
                 />
               )}
             </figure>
+            </RevealOnScroll>
           )
         })}
       </div>

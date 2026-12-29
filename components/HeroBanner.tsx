@@ -15,7 +15,7 @@ export default function HeroBanner({
   title,
   subtitle,
   priority = true,
-  overlayOpacity = 0.4,
+  overlayOpacity = 0.5,
 }: HeroBannerProps) {
   return (
     <div className="relative h-[66vh] w-full overflow-hidden">
@@ -38,12 +38,12 @@ export default function HeroBanner({
       {(title || subtitle) && (
         <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
           {title && (
-            <h1 className="max-w-4xl text-4xl font-medium italic text-white sm:text-5xl md:text-6xl">
+            <h1 className="max-w-4xl text-4xl font-serif italic text-white sm:text-5xl md:text-8xl">
               {title}
             </h1>
           )}
           {subtitle && (
-            <p className="mt-4  text-base text-white/80 sm:text-lg">
+            <p className="mt-4 font-serif text-bold text-white sm:text-xl md:text-xl">
               {subtitle}
             </p>
           )}
