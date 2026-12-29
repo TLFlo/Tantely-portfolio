@@ -14,13 +14,13 @@ export default function HomeClient() {
 
   return (
   
-      <section className="mx-auto w-full max-w-6xl px-6 py-24 md:py-12">
-        <div className="mb-5 flex flex-col gap-8 md:mb-5 md:flex-row md:items-baseline md:justify-between">
-          <h2 className="text-[11px] uppercase tracking-[0.28em] text-foreground/50">
-            Mes œuvres favorites
-          </h2>
-          <CategoryNav />
-        </div>
+      <section className="mx-auto w-full max-w-6xl px-6 py-5 md:py-12">
+    <div className="mb-5 flex flex-col gap-3 sm:gap-4 md:mb-5 md:flex-row md:items-baseline md:justify-between md:gap-8">
+  <h2 className="text-[10px] uppercase tracking-[0.22em] text-foreground/50 sm:text-[11px] sm:tracking-[0.28em]">
+    Mes œuvres favorites
+  </h2>
+  <CategoryNav />
+</div>
 
         {!loading && !error && media.length > 0 && (
           <EditorialGallery

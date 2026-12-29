@@ -85,65 +85,64 @@ export default function EventsSection() {
   return (
     <section id="events" className="mt-16 border-t border-neutral-200 pt-12">
       <h2 className="mb-6 text-xs uppercase tracking-widest text-neutral-400">
-        Collection
+        Collections
       </h2>
-      <div className="grid grid-cols-1 gap-20">
+      <div className="grid grid-cols-1 gap-10">
         {events.map((event) => {
           const cover = event.cover
           return (
 
+<Link
+  key={event.id}
+  href={`/portfolio/evenements/${event.id}`}
+  onClick={() => {
+    sessionStorage.setItem("portfolioScrollY", String(window.scrollY))
+  }}
+  className="group flex flex-col gap-2 sm:h-72 sm:flex-row sm:items-stretch sm:gap-1 md:gap-4 lg:gap-6"
+>
+  <div className="relative h-48 w-full overflow-hidden bg-neutral-100 sm:h-full sm:w-4/9 sm:shrink-0">
+    {cover ? (
+      <Image
+        src={cover.src}
+        alt={cover.title}
+        fill
+        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+      />
+    ) : (
+      <div className="flex h-full items-center justify-center text-xs uppercase tracking-widest text-neutral-400">
+        Sans couverture
+      </div>
+    )}
+  </div>
 
-            <Link
-              key={event.id}
-              href={`/portfolio/evenements/${event.id}`}
-              onClick={() => {
-                sessionStorage.setItem("portfolioScrollY", String(window.scrollY))
-              }}
-              className="group flex flex-col gap-4 sm:h-72 sm:flex-row sm:items-stretch ">
-              <div className="relative h-56 w-full overflow-hidden bg-neutral-100 sm:h-full sm:w-4/9 sm:shrink-0">
-                {cover ? (
-                  <Image
-                    src={cover.src}
-                    alt={cover.title}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                  />
-                ) : (
-                  <div className="flex h-full items-center justify-center text-xs uppercase tracking-widest text-neutral-400">
-                    Sans couverture
-                  </div>
-                )}
-              </div>
-              <div className="flex flex-1 flex-col overflow-hidden">
-                <div className="pt-5 sm:px-0 pb-3 ">
-                  <h2 className="text-4xl   font-medium font-serif">{event.title}</h2>
-                </div>
-                {event.description && (
-                  <p className="mt-2 text-sm text-neutral-500 ">
-                    {event.description}
-                  </p>
-                )}
+  <div className="flex flex-1 flex-col overflow-hidden">
+    <div className="pt-0 pb-0 sm:pt-5 sm:pb-3">
+      <h2 className="text-2xl font-medium font-serif sm:text-4xl">
+        {event.title}
+      </h2>
+    </div>
 
+    {event.description && (
+      <p className="mt-1 line-clamp-4 text-justify text-sm text-neutral-500 sm:mt-2 sm:line-clamp-none">
+        {event.description}
+      </p>
+    )}
 
-                {event.themes && event.themes.length > 0 && (
-                  <div className="mt-10 grid grid-cols-3 gap-2">
-                    {event.themes.map((theme) => (
-                      <span
-                        key={theme}
-                        className="rounded-full bg-[#1D1D1D] px-3 py-1 text-center text-xs text-white"
-                      >
-                        {theme}
-                      </span>
-                    ))}
-                  </div>
-                )}
-
-              </div>
-
-
-
-            </Link>
+    {event.themes && event.themes.length > 0 && (
+      <div className="mt-4 grid grid-cols-3 gap-2 sm:mt-10">
+        {event.themes.map((theme) => (
+          <span
+            key={theme}
+            className="rounded-full bg-[#1D1D1D] px-3 py-1 text-center text-xs text-white"
+          >
+            {theme}
+          </span>
+        ))}
+      </div>
+    )}
+  </div>
+</Link>
 
           )
         })}
