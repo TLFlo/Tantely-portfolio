@@ -26,6 +26,7 @@ export default async function AdminLayout({
       <main className="lg:pl-64">
         <div className="p-6 lg:p-8">{children}</div>
       </main>
+      <div/>
     </div>
   )
 }
