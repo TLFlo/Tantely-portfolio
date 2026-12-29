@@ -9,7 +9,7 @@ const links = [
   { href: "/admin/categories", label: "Categories", icon: "▤" },
   { href: "/admin/photos", label: "Photos", icon: "▣" },
   { href: "/admin/videos", label: "Videos", icon: "▥" },
-  { href: "/admin/events", label: "Events", icon: "◈" },
+  { href: "/admin/events", label: "Collections", icon: "◈" },
   { href: "/admin/hero-slides", label: "Hero Slides", icon: "◉" },
   
 ]
